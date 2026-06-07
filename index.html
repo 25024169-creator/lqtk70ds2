@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Portfolio - Lương Quốc Thắng</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind CSS Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        uet: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                            950: '#052e16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        .custom-shadow {
+            box-shadow: 0 10px 30px -15px rgba(22, 101, 52, 0.15);
+        }
+        /* Tab transition */
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 smooth-scroll antialiased min-h-screen flex flex-col">
+
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center space-x-2">
+                        <span class="p-2 bg-uet-700 text-white rounded-lg font-bold text-lg shadow-md">LQT</span>
+                        <span class="font-extrabold text-xl tracking-tight text-gray-900 hidden sm:block">Digital Portfolio</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-1 sm:space-x-2">
+                    <a href="#homepage" class="px-3 py-2 rounded-md text-xs sm:text-sm font-semibold text-gray-700 hover:text-uet-700 hover:bg-uet-50 transition">Giới Thiệu</a>
+                    <a href="#projects-section" class="px-3 py-2 rounded-md text-xs sm:text-sm font-semibold text-gray-700 hover:text-uet-700 hover:bg-uet-50 transition">Bài Tập Dự Án</a>
+                    <a href="#conclusion" class="px-3 py-2 rounded-md text-xs sm:text-sm font-semibold text-gray-700 hover:text-uet-700 hover:bg-uet-50 transition">Tổng Kết</a>
+                    <button onclick="window.print()" class="ml-2 bg-uet-700 hover:bg-uet-800 text-white px-3 py-2 rounded-md text-xs sm:text-sm font-medium shadow-md hover:shadow-lg transition flex items-center space-x-1">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        <span class="hidden md:inline">Xuất PDF</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-gradient-to-br from-uet-950 via-uet-900 to-teal-950 text-white py-16 sm:py-24 px-4 shadow-inner relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(34,197,94,0.15),transparent_60%)]"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(20,184,166,0.1),transparent_50%)]"></div>
+        <div class="max-w-5xl mx-auto text-center relative z-10 space-y-6">
+            <span class="inline-block px-4 py-1.5 bg-uet-800/40 border border-uet-500/30 rounded-full text-xs sm:text-sm text-emerald-300 font-semibold tracking-wide uppercase shadow-inner">
+                Học phần: Nhập môn Công nghệ số và Ứng dụng AI (VNU1001)
+            </span>
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-none bg-gradient-to-r from-white via-emerald-100 to-emerald-400 bg-clip-text text-transparent">
+                HỒ SƠ NĂNG LỰC SỐ
+            </h1>
+            <p class="text-sm sm:text-xl text-emerald-100/90 max-w-3xl mx-auto font-light leading-relaxed">
+                Minh chứng thực tế về năng lực tự học, làm chủ hệ thống, tối ưu hóa câu lệnh AI và nghiên cứu khoa học chuyên sâu của sinh viên VNU-UET.
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-3 pt-4 text-xs sm:text-sm">
+                <div class="flex items-center space-x-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 hover:bg-white/15 transition shadow-sm">
+                    <i class="fa-solid fa-user text-emerald-400"></i>
+                    <span class="font-semibold text-white">Lương Quốc Thắng</span>
+                </div>
+                <div class="flex items-center space-x-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 hover:bg-white/15 transition shadow-sm">
+                    <i class="fa-solid fa-id-card text-emerald-400"></i>
+                    <span class="font-mono">MSV: 25024169</span>
+                </div>
+                <div class="flex items-center space-x-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 hover:bg-white/15 transition shadow-sm">
+                    <i class="fa-solid fa-graduation-cap text-emerald-400"></i>
+                    <span>Lớp: K70A-DS2 (Khoa học Dữ liệu)</span>
+                </div>
+            </div>
+            
+            <div class="text-xs sm:text-sm text-emerald-200/80 font-medium pt-2">
+                <i class="fa-solid fa-university mr-1.5"></i> Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội (VNU-UET)
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-grow w-full">
+        
+        <section id="homepage" class="mb-20 scroll-mt-24">
+            <div class="border-l-4 border-uet-700 pl-4 mb-8">
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900">Trang 1: Giới thiệu bản thân</h2>
+                <p class="text-gray-500 text-xs sm:text-sm mt-1 font-medium">Homepage & Định hướng phát triển cá nhân của Lương Quốc Thắng</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Bio card -->
+                <div class="lg:col-span-1 bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-gray-200 flex flex-col items-center text-center custom-shadow">
+                    <div class="w-32 h-32 bg-gradient-to-tr from-uet-100 to-emerald-50 rounded-full flex items-center justify-center mb-6 text-uet-700 shadow-inner border border-uet-100">
+                        <i class="fa-solid fa-user-gear text-5xl"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-gray-900">Lương Quốc Thắng</h3>
+                    <p class="text-uet-700 text-xs sm:text-sm font-bold mb-6">Sinh viên K70A-DS2 | VNU-UET</p>
+                    
+                    <div class="w-full border-t border-gray-100 pt-6 space-y-3 text-left text-xs sm:text-sm">
+                        <div class="flex justify-between items-center pb-2 border-b border-gray-50">
+                            <span class="text-gray-500 font-medium">Mã sinh viên:</span>
+                            <span class="font-mono font-bold text-gray-900">25024169</span>
+                        </div>
+                        <div class="flex justify-between items-center pb-2 border-b border-gray-50">
+                            <span class="text-gray-500 font-medium">Chuyên ngành:</span>
+                            <span class="font-semibold text-gray-900 text-right">Khoa học Dữ liệu (DS)</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-500 font-medium">Email học thuật:</span>
+                            <span class="font-mono font-semibold text-uet-700">25024169@vnu.edu.vn</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 p-4 bg-uet-50/50 rounded-xl w-full border border-uet-100">
+                        <p class="text-xs sm:text-sm text-uet-900 italic font-medium leading-relaxed">
+                            "Trong kỷ nguyên số và khoa học dữ liệu, AI là công cụ khuếch đại tư duy, nhưng sự minh bạch, liêm chính học thuật và độ bền bỉ tự học mới là thước đo giá trị bền vững của một sinh viên UET."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Goals & Vision -->
+                <div class="lg:col-span-2 space-y-6 flex flex-col justify-between">
+                    <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-gray-200 custom-shadow flex-grow">
+                        <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-4 flex items-center space-x-3 border-b border-gray-100 pb-3">
+                            <i class="fa-solid fa-bullseye text-uet-700 text-xl sm:text-2xl"></i>
+                            <span>Sứ mệnh & Mục tiêu của Portfolio</span>
+                        </h3>
+                        <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-4">
+                            Chào mừng quý Thầy/Cô và các bạn đến với Digital Portfolio cá nhân của mình. Với tư cách là một sinh viên ngành <strong>Khoa học Dữ liệu (Data Science)</strong> tại trường Đại học Công nghệ, VNU-UET, mình luôn hướng tới việc rèn luyện tư duy toán học, phân tích thuật toán, lập trình tối ưu và làm chủ các công cụ hỗ trợ nghiên cứu thông minh.
+                        </p>
+                        <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                            Trang hồ sơ này ghi dấu sự nỗ lực tự học xuyên suốt học phần <strong>Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo (VNU1001)</strong>. Toàn bộ tài liệu báo cáo thực tế đã được bản thân biên tập, nâng cấp sâu sắc để minh chứng chân thực cho năng lực giải quyết vấn đề toán/tin, hợp tác số hiệu quả và ứng dụng các nền tảng AI (ChatGPT, Elicit, Consensus...) có ý thức của sinh viên UET.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                        <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-gray-200 hover:border-uet-500 transition-colors">
+                            <h4 class="font-bold text-gray-900 mb-3 text-sm sm:text-base flex items-center space-x-2">
+                                <i class="fa-solid fa-graduation-cap text-uet-700"></i>
+                                <span>Mục tiêu học tập số</span>
+                            </h4>
+                            <ul class="space-y-2 text-xs sm:text-sm text-gray-600">
+                                <li class="flex items-start space-x-2">
+                                    <i class="fa-solid fa-circle-check text-uet-500 mt-1"></i>
+                                    <span>Tổ chức và lưu trữ dữ liệu khoa học, phân cấp phân vùng an toàn chống lỗi mất mát.</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <i class="fa-solid fa-circle-check text-uet-500 mt-1"></i>
+                                    <span>Khai thác thông tin học thuật chuyên sâu bằng các toán tử nâng cao và CSDL uy tín.</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <i class="fa-solid fa-circle-check text-uet-500 mt-1"></i>
+                                    <span>Ứng dụng các AI chuyên sâu (Elicit, Consensus) vào hỗ trợ nghiên cứu khoa học vật liệu và sạc nhanh.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-gray-200 hover:border-uet-500 transition-colors">
+                            <h4 class="font-bold text-gray-900 mb-3 text-sm sm:text-base flex items-center space-x-2">
+                                <i class="fa-solid fa-road text-uet-700"></i>
+                                <span>Định hướng nghề nghiệp</span>
+                            </h4>
+                            <ul class="space-y-2 text-xs sm:text-sm text-gray-600">
+                                <li class="flex items-start space-x-2">
+                                    <i class="fa-solid fa-circle-chevron-right text-uet-500 mt-1"></i>
+                                    <span>Trở thành Kỹ sư/Nhà khoa học dữ liệu (Data Scientist) thực nghiệm mạnh mẽ.</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <i class="fa-solid fa-circle-chevron-right text-uet-500 mt-1"></i>
+                                    <span>Ứng dụng các mô hình học máy (Machine Learning) có kiểm soát để tối ưu hóa code và dữ liệu lớn.</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <i class="fa-solid fa-circle-chevron-right text-uet-500 mt-1"></i>
+                                    <span>Xây dựng một hồ sơ nghiên cứu, hiện diện chuyên môn trực tuyến vững chắc.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects-section" class="mb-20 scroll-mt-24">
+            <div class="border-l-4 border-uet-700 pl-4 mb-8">
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">Trang 2: Các bài tập dự án thành phần</h2>
+                <p class="text-gray-500 text-xs sm:text-sm mt-1 font-medium">Báo cáo minh chứng kết quả thực tế từ Tuần 1 đến Tuần 7 của Lương Quốc Thắng</p>
+            </div>
+
+            <!-- Interactive Tab Navigation for Weeks -->
+            <div class="flex flex-wrap gap-1.5 sm:gap-2 mb-6 border-b border-gray-200 pb-3 overflow-x-auto">
+                <button onclick="switchTab('week1')" id="btn-week1" class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-uet-700 text-white shadow-sm transition">Tuần 1: Quản lý File</button>
+                <button onclick="switchTab('week2')" id="btn-week2" class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-gray-100 text-gray-600 hover:bg-gray-200 transition">Tuần 2: Học thuật</button>
+                <button onclick="switchTab('week3')" id="btn-week3" class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-gray-100 text-gray-600 hover:bg-gray-200 transition">Tuần 3: Prompt AI</button>
+                <button onclick="switchTab('week4')" id="btn-week4" class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-gray-100 text-gray-600 hover:bg-gray-200 transition">Tuần 4: Hợp tác số</button>
+                <button onclick="switchTab('week5')" id="btn-week5" class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-gray-100 text-gray-600 hover:bg-gray-200 transition">Tuần 5: Sáng tạo nội dung</button>
+                <button onclick="switchTab('week6')" id="btn-week6" class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-gray-100 text-gray-600 hover:bg-gray-200 transition">Tuần 6: Đạo đức AI</button>
+                <button onclick="switchTab('week7')" id="btn-week7" class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-gray-100 text-gray-600 hover:bg-gray-200 transition">Tuần 7: Nghiên cứu KH</button>
+            </div>
+
+            <!-- TAB CONTENT CONTAINER -->
+            <div id="tabs-container">
+
+                <div id="week1" class="tab-content active bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden custom-shadow">
+                    <div class="bg-gray-50 px-6 py-4 border-b border-gray-200 flex flex-wrap justify-between items-center gap-4">
+                        <div>
+                            <span class="text-[10px] font-bold text-uet-700 uppercase bg-uet-100 px-2 py-1 rounded">BÀI THÀNH PHẦN 1 (TUẦN 1)</span>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-gray-900 mt-1">Thao tác cơ bản với tập tin và thư mục</h3>
+                        </div>
+                        <span class="text-xs font-mono bg-gray-200 px-2 py-1 rounded text-gray-600">File tham chiếu: Tuan 1.pdf</span>
+                    </div>
+                    <div class="p-6 sm:p-8 space-y-6 sm:space-y-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                            <div class="space-y-4">
+                                <h4 class="font-bold text-gray-900 text-base flex items-center"><i class="fa-solid fa-circle-dot text-uet-700 mr-2"></i>1. Mục tiêu thực hành</h4>
+                                <p class="text-gray-600 text-xs sm:text-sm leading-relaxed">
+                                    Thiết lập thói quen lưu trữ dữ liệu khoa học, phân chia hệ thống quản lý học tập nhằm phục vụ cho chuyên ngành Khoa học dữ liệu của bạn Thắng, đồng thời tránh rủi ro mất mát tập tin quan trọng khi hệ điều hành gặp sự cố.
+                                </p>
+                                <div class="bg-uet-50 border border-uet-100 p-4 rounded-xl text-xs sm:text-sm text-uet-900">
+                                    <strong class="block mb-1"><i class="fa-solid fa-tags mr-1"></i>3 Quy tắc vàng trong tổ chức thư mục của Thắng:</strong>
+                                    <ul class="list-disc pl-5 space-y-1">
+                                        <li>Đặt tên thư mục không khoảng trắng, không chứa dấu tiếng Việt để tối ưu hoá đường dẫn biến môi trường trong code (VD: Python, C++).</li>
+                                        <li>Sử dụng dấu gạch dưới <code>_</code> để phân tách các từ, dùng mã khóa môn học làm tiền tố.</li>
+                                        <li>Tuyệt đối tránh lưu trữ dữ liệu quan trọng ở phân vùng hệ thống <code>C:\</code>, chuyển toàn bộ sang phân vùng lưu trữ an toàn như <code>D:\</code> hoặc <code>E:\</code>.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <h4 class="font-bold text-gray-900 text-base flex items-center"><i class="fa-solid fa-circle-dot text-uet-700 mr-2"></i>2. Bài học sâu sắc rút ra</h4>
+                                <p class="text-gray-600 text-xs sm:text-sm leading-relaxed">
+                                    Việc quản trị file đúng chuẩn là nền móng đầu tiên của tư duy làm sạch và kỹ thuật dữ liệu (Data Engineering). Đặt tên tệp chuẩn hóa kết hợp sử dụng các phím tắt (Hotkeys) của Windows giúp tăng hiệu suất học tập lên 40%, hạn chế việc click chuột lặp đi lặp lại không cần thiết.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-bold text-gray-900 mb-4 text-base flex items-center"><i class="fa-solid fa-list-check text-uet-700 mr-2"></i>3. Quy trình thực nghiệm 12 bước chuẩn hóa hệ thống</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 text-xs sm:text-sm text-gray-600">
+                                <div class="space-y-3 bg-gray-50 p-4 sm:p-5 rounded-xl border border-gray-100">
+                                    <p><strong>B1. Khởi động Explorer:</strong> Nhấn tổ hợp phím <kbd class="px-1.5 py-0.5 bg-white border shadow-sm rounded text-xs">Win + E</kbd> để kích hoạt nhanh cửa sổ File Explorer.</p>
+                                    <p><strong>B2. Định vị ổ đĩa:</strong> Click vào <code>This PC</code>, sau đó nhấp đúp để truy cập phân vùng dữ liệu an toàn ổ <code>D:</code> (Tránh ổ đĩa C cài Windows).</p>
+                                    <p><strong>B3. Khởi tạo thư mục gốc:</strong> Click chuột phải vào khoảng trống &rarr; chọn <code>New</code> &rarr; <code>Folder</code>. Đặt tên: <span class="font-mono bg-yellow-100 text-yellow-900 px-1.5 py-0.5 rounded font-bold">ThucHanh_LuongQuocThang</span>.</p>
+                                    <p><strong>B4. Truy cập thư mục:</strong> Nhấn <kbd class="px-1 py-0.5 bg-white border shadow-sm rounded text-xs">Enter</kbd> (hoặc click đúp) để đi vào bên trong thư mục vừa tạo.</p>
+                                    <p><strong>B5. Tạo file ghi chú:</strong> Click chuột phải &rarr; <code>New</code> &rarr; <code>Text Document</code> &rarr; đặt tên tạm thời là <code>GhiChu.txt</code>.</p>
+                                    <p><strong>B6. Đổi tên tệp:</strong> Chọn tệp, ấn <kbd class="px-1 py-0.5 bg-white border shadow-sm rounded text-xs">F2</kbd> &rarr; đổi tên thành <code>GhiChuQuanTrong.txt</code>.</p>
+                                </div>
+                                <div class="space-y-3 bg-gray-50 p-4 sm:p-5 rounded-xl border border-gray-100">
+                                    <p><strong>B7. Tạo phân cấp con:</strong> Bên trong thư mục gốc, click chuột phải &rarr; <code>New</code> &rarr; <code>Folder</code> &rarr; đặt tên là <code>TaiLieu</code> để phân loại sâu.</p>
+                                    <p><strong>B8. Thực hiện sao chép:</strong> Chọn tệp <code>GhiChuQuanTrong.txt</code> &rarr; nhấn <kbd class="px-1.5 py-0.5 bg-white border shadow-sm rounded text-xs">Ctrl + C</kbd>, truy cập vào thư mục <code>TaiLieu</code> &rarr; nhấn <kbd class="px-1.5 py-0.5 bg-white border shadow-sm rounded text-xs">Ctrl + V</kbd>.</p>
+                                    <p><strong>B9. Di chuyển dữ liệu:</strong> Tạo tệp <code>DiChuyen.txt</code> ở thư mục gốc. Chọn tệp &rarr; nhấn <kbd class="px-1.5 py-0.5 bg-white border shadow-sm rounded text-xs">Ctrl + X</kbd>, mở <code>TaiLieu</code> &rarr; nhấn <kbd class="px-1.5 py-0.5 bg-white border shadow-sm rounded text-xs">Ctrl + V</kbd> để dán.</p>
+                                    <p><strong>B10. Xóa tạm vào thùng rác:</strong> Click chuột phải vào tệp <code>GhiChuQuanTrong.txt</code> trong thư mục <code>TaiLieu</code> &rarr; chọn <code>Delete</code> (gửi vào Recycle Bin).</p>
+                                    <p><strong>B11. Xóa vĩnh viễn khỏi phần cứng:</strong> Chọn tệp <code>DiChuyen.txt</code>, nhấn giữ <kbd class="px-1.5 py-0.5 bg-white border shadow-sm rounded text-xs">Shift + Delete</kbd> để xóa bỏ hoàn toàn mà không qua thùng rác.</p>
+                                    <p><strong>B12. Khôi phục từ Recycle Bin:</strong> Trở lại màn hình Desktop &rarr; mở Recycle Bin &rarr; tìm tệp <code>GhiChuQuanTrong.txt</code> &rarr; click chuột phải chọn <code>Restore</code>.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Image Showcase matching image_6665ee.png -->
+                        <div class="bg-gray-50 border border-dashed border-gray-300 rounded-xl p-6 text-center">
+                            <i class="fa-regular fa-folder-open text-4xl text-gray-400 mb-3"></i>
+                            <p class="text-xs sm:text-sm font-bold text-gray-700">Hình ảnh minh chứng thực nghiệm hệ điều hành (Screenshot)</p>
+                            <p class="text-[11px] text-gray-500 mt-1">Sử dụng tệp ảnh chụp thực tế từ máy của bạn Thắng: <span class="font-mono text-xs text-uet-700">image_6665ee.png</span>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="week2" class="tab-content bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden custom-shadow">
+                    <div class="bg-gray-50 px-6 py-4 border-b border-gray-200 flex flex-wrap justify-between items-center gap-4">
+                        <div>
+                            <span class="text-[10px] font-bold text-uet-700 uppercase bg-uet-100 px-2 py-1 rounded">BÀI THÀNH PHẦN 2 (TUẦN 2)</span>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-gray-900 mt-1">Tìm kiếm và đánh giá thông tin học thuật</h3>
+                        </div>
+                        <span class="text-xs font-mono bg-gray-200 px-2 py-1 rounded text-gray-600">File tham chiếu: Tuan 2.pdf</span>
+                    </div>
+                    <div class="p-6 sm:p-8 space-y-6 sm:space-y-8">
+                        <div class="bg-emerald-50/70 border border-emerald-100 p-5 rounded-xl space-y-2">
+                            <h4 class="font-bold text-uet-950 mb-1 flex items-center text-xs sm:text-base"><i class="fa-solid fa-magnifying-glass text-uet-700 mr-2"></i>Chủ đề khoa học thực tiễn đã lựa chọn</h4>
+                            <p class="text-gray-950 font-extrabold text-xs sm:text-sm">
+                                "Ứng dụng của Trí tuệ nhân tạo (AI) trong phân tích dữ liệu kinh doanh"
+                            </p>
+                            <p class="text-gray-600 text-xs sm:text-sm leading-relaxed mt-2">
+                                <strong>Chiến lược tìm kiếm nâng cao của Thắng:</strong> Thay vì tìm kiếm từ khóa tiếng Việt đơn giản dẫn đến các trang tin tức rác, mình đã chuyển đổi sang truy vấn Google Scholar sử dụng toán tử Boolean nâng cao: <code class="font-mono bg-white px-1.5 py-0.5 rounded border text-red-600">"Artificial intelligence" AND "business data analytics" AND "decision making"</code> kết hợp với các nguồn sách chuyên khảo và báo cáo ngành uy tín từ các NXB lớn (Springer, Oxford University Press) và các viện nghiên cứu (McKinsey, Gartner).
+                            </p>
+                        </div>
+
+                        <div>
+                            <h4 class="font-bold text-gray-900 mb-4 text-sm sm:text-base flex items-center"><i class="fa-solid fa-database text-uet-700 mr-2"></i>Phân tích và phản biện 10 tài liệu chuẩn định dạng Harvard</h4>
+                            <div class="overflow-x-auto border border-gray-200 rounded-xl">
+                                <table class="min-w-full divide-y divide-gray-200 text-left text-xs sm:text-sm">
+                                    <thead class="bg-gray-50 text-gray-700 uppercase font-bold text-xs">
+                                        <tr>
+                                            <th class="px-4 py-3 border-b">STT</th>
+                                            <th class="px-4 py-3 border-b">Tài liệu tham khảo (Định dạng Harvard)</th>
+                                            <th class="px-4 py-3 border-b">Loại nguồn chính</th>
+                                            <th class="px-4 py-3 border-b">Đánh giá sâu sắc của Lương Quốc Thắng</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-200 text-gray-600">
+                                        <tr>
+                                            <td class="px-4 py-3 font-semibold text-gray-900">1</td>
+                                            <td class="px-4 py-3 font-mono text-xs">Brynjolfsson, E. and McAfee, A. (2014). The second machine age: Work, progress, and prosperity... New York: W. W. Norton & Company.</td>
+                                            <td class="px-4 py-3 text-uet-700 font-medium">Sách chuyên khảo</td>
+                                            <td class="px-4 py-3 leading-relaxed"><strong>Ưu:</strong> Giải thích rất sâu sắc về nền tảng công nghệ và tác động kinh tế.<br><strong>Nhược:</strong> Xuất bản năm 2014 nên chưa có các thuật toán Deep Learning hiện đại.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 font-semibold text-gray-900">2</td>
+                                            <td class="px-4 py-3 font-mono text-xs">Chui, M. et al. (2018). 'Notes from the AI frontier: Insights from hundreds of use cases', McKinsey Global Institute.</td>
+                                            <td class="px-4 py-3 text-uet-700 font-medium">Báo cáo/Nguồn mở</td>
+                                            <td class="px-4 py-3 leading-relaxed"><strong>Ưu:</strong> Cung cấp hàng trăm use-case thực tế từ doanh nghiệp với dữ liệu trực quan.<br><strong>Nhược:</strong> Mang tính khảo sát công nghiệp, thiếu phân tích sâu về kỹ thuật toán học.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 font-semibold text-gray-900">3</td>
+                                            <td class="px-4 py-3 font-mono text-xs">Davenport, T. H. and Ronanki, R. (2018). 'Artificial intelligence for the real world', Harvard Business Review, 96(1), pp. 108-116.</td>
+                                            <td class="px-4 py-3 text-uet-700 font-medium">Tạp chí chuyên ngành</td>
+                                            <td class="px-4 py-3 leading-relaxed"><strong>Ưu:</strong> Định hình rất rõ 3 cấp độ ứng dụng AI: Tự động hóa quy trình, Phân tích chuyên sâu và Tương tác thông minh.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 font-semibold text-gray-900">4</td>
+                                            <td class="px-4 py-3 font-mono text-xs">Duan, Y., Edwards, J. S. and Dwivedi, Y. K. (2019). 'Artificial intelligence for decision making in the era of Big Data...', IJIM, 48, pp. 63-71.</td>
+                                            <td class="px-4 py-3 text-uet-700 font-medium">Bài báo khoa học</td>
+                                            <td class="px-4 py-3 leading-relaxed"><strong>Ưu:</strong> Có quy trình phản biện nghiêm ngặt, đề xuất khung lý thuyết vững vàng về mối quan hệ giữa Big Data và AI.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 font-semibold text-gray-900">5</td>
+                                            <td class="px-4 py-3 font-mono text-xs">Gartner (2023). Top Strategic Technology Trends for 2024. [Online].</td>
+                                            <td class="px-4 py-3 text-uet-700 font-medium">Báo cáo/Nguồn mở</td>
+                                            <td class="px-4 py-3 leading-relaxed"><strong>Ưu:</strong> Cập nhật cực kỳ nhanh xu hướng AI thế hệ mới (Generative AI).<br><strong>Nhược:</strong> Bản báo cáo thương mại, không có code hay mô tả toán học.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 font-semibold text-gray-900">6</td>
+                                            <td class="px-4 py-3 font-mono text-xs">Haenlein, M. and Kaplan, A. (2019). 'A Brief History of Artificial Intelligence...', California Management Review, 61(4), pp. 5-14.</td>
+                                            <td class="px-4 py-3 text-uet-700 font-medium">Bài báo khoa học</td>
+                                            <td class="px-4 py-3 leading-relaxed"><strong>Ưu:</strong> Hệ thống hóa lịch sử phát triển của AI giúp người đọc có cái nhìn tổng quan xuyên suốt từ thập niên 1950 đến nay.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 font-semibold text-gray-900">7</td>
+                                            <td class="px-4 py-3 font-mono text-xs">Jordan, M. I. and Mitchell, T. M. (2015). 'Machine learning: Trends, perspectives, and prospects', Science, 349(6245), pp. 255-260.</td>
+                                            <td class="px-4 py-3 text-uet-700 font-medium">Bài báo khoa học</td>
+                                            <td class="px-4 py-3 leading-relaxed"><strong>Ưu:</strong> Đăng trên tạp chí Science danh giá bậc nhất thế giới, nền tảng toán học về học máy cực kỳ chính xác.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 font-semibold text-gray-900">8</td>
+                                            <td class="px-4 py-3 font-mono text-xs">Russell, S. J. and Norvig, P. (2020). Artificial Intelligence: A Modern Approach. 4th edn. Pearson.</td>
+                                            <td class="px-4 py-3 text-uet-700 font-medium">Sách chuyên khảo</td>
+                                            <td class="px-4 py-3 leading-relaxed"><strong>Ưu:</strong> Được viết bởi các giáo sư đầu ngành từ Stanford/Berkeley. Đây là "kinh thánh" của ngành AI với kiến trúc phân tích mô hình tác nhân thông minh hoàn hảo.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 font-semibold text-gray-900">9</td>
+                                            <td class="px-4 py-3 font-mono text-xs">Sarker, I. H. (2021). 'Data Science and AI-Driven Business Intelligence: A Comprehensive Review', SN Computer Science, 2(5), p. 377.</td>
+                                            <td class="px-4 py-3 text-uet-700 font-medium">Bài báo khoa học</td>
+                                            <td class="px-4 py-3 leading-relaxed"><strong>Ưu:</strong> Tổng quan rất sâu về mối quan hệ cộng sinh giữa Khoa học dữ liệu (Data Science) và trí tuệ nhân tạo để phát triển các hệ thống BI.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 font-semibold text-gray-900">10</td>
+                                            <td class="px-4 py-3 font-mono text-xs">Wamba, S. F. et al. (2021). 'How is artificial intelligence transforming business? Early digital signals...', IJIM, 60, p. 102354.</td>
+                                            <td class="px-4 py-3 text-uet-700 font-medium">Bài báo khoa học</td>
+                                            <td class="px-4 py-3 leading-relaxed"><strong>Ưu:</strong> Chỉ ra các tín hiệu số ban đầu về việc AI chuyển đổi mô hình hoạt động và tạo lợi thế cạnh tranh động cho doanh nghiệp.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Image Showcase matching image_6668d1.png -->
+                        <div class="bg-gray-50 border border-dashed border-gray-300 rounded-xl p-6 text-center">
+                            <i class="fa-solid fa-magnifying-glass-chart text-4xl text-gray-400 mb-3"></i>
+                            <p class="text-xs sm:text-sm font-bold text-gray-700">Hình ảnh minh chứng báo cáo tìm kiếm khoa học (Screenshot)</p>
+                            <p class="text-[11px] text-gray-500 mt-1">Sử dụng tệp ảnh chụp giao diện tìm kiếm của bạn Thắng: <span class="font-mono text-xs text-uet-700">image_6668d1.png</span>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="week3" class="tab-content bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden custom-shadow">
+                    <div class="bg-gray-50 px-6 py-4 border-b border-gray-200 flex flex-wrap justify-between items-center gap-4">
+                        <div>
+                            <span class="text-[10px] font-bold text-uet-700 uppercase bg-uet-100 px-2 py-1 rounded">BÀI THÀNH PHẦN 3 (TUẦN 3)</span>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-gray-900 mt-1">Kỹ thuật viết Prompt hiệu quả cho các tác vụ học tập</h3>
+                        </div>
+                        <span class="text-xs font-mono bg-gray-200 px-2 py-1 rounded text-gray-600">File tham chiếu: Tuan 3.pdf</span>
+                    </div>
+                    <div class="p-6 sm:p-8 space-y-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            <!-- Task 1 -->
+                            <div class="border border-gray-200 rounded-xl p-5 bg-gray-50/50 space-y-3">
+                                <h4 class="font-bold text-uet-900 text-sm flex items-center"><i class="fa-solid fa-cloud-sun text-emerald-600 mr-2"></i>Tác vụ 1: Tóm tắt bài viết Hiệu ứng nhà kính</h4>
+                                <div class="text-[11px] sm:text-xs space-y-2">
+                                    <p class="text-red-600 font-bold">Prompt cơ bản:</p>
+                                    <p class="italic text-gray-500 bg-white p-1.5 rounded border">"Tóm tắt bài viết sau về hiệu ứng nhà kính: [Nội dung]"</p>
+                                    <p class="text-gray-700"><strong>Kết quả:</strong> Trả về đoạn văn dài 15 dòng, lặp ý, mệt mỏi khi đọc.</p>
+                                    <hr class="border-gray-200">
+                                    <p class="text-uet-700 font-bold">Prompt nâng cao (Roleplay + Constraint):</p>
+                                    <p class="italic text-gray-600 bg-white p-1.5 rounded border font-semibold">"Đóng vai giảng viên Khoa Môi trường. Tóm tắt bài báo dưới dạng gạch đầu dòng (bullet points). Chỉ tập trung vào: khái niệm cốt lõi, 3 nguyên nhân chính, 3 hậu quả nghiêm trọng nhất..."</p>
+                                    <p class="text-gray-800 font-semibold bg-emerald-50 p-2 rounded border"><strong>Kết quả cải tiến:</strong> Phân cấp thông tin cực kỳ trực quan, ngôn từ khoa học, copy trực tiếp được vào slide thuyết trình.</p>
+                                </div>
+                            </div>
+
+                            <!-- Task 2 -->
+                            <div class="border border-gray-200 rounded-xl p-5 bg-gray-50/50 space-y-3">
+                                <h4 class="font-bold text-uet-900 text-sm flex items-center"><i class="fa-solid fa-cubes text-emerald-600 mr-2"></i>Tác vụ 2: Giải thích công nghệ Blockchain</h4>
+                                <div class="text-[11px] sm:text-xs space-y-2">
+                                    <p class="text-red-600 font-bold">Prompt cơ bản:</p>
+                                    <p class="italic text-gray-500 bg-white p-1.5 rounded border">"Blockchain là gì?"</p>
+                                    <p class="text-gray-700"><strong>Kết quả:</strong> Trả về thuật ngữ khô khan "sổ cái phân tán", "mã hóa cryptographic", làm người mới hoang mang.</p>
+                                    <hr class="border-gray-200">
+                                    <p class="text-uet-700 font-bold">Prompt nâng cao (Analogy + Structure):</p>
+                                    <p class="italic text-gray-600 bg-white p-1.5 rounded border font-semibold">"Hãy đóng vai một người bạn đang giảng bài cho em. Giải thích công nghệ Blockchain bằng ví dụ thực tế gần gũi trong lớp (VD: cuốn sổ ghi nợ quỹ lớp)..."</p>
+                                    <p class="text-gray-800 font-semibold bg-emerald-50 p-2 rounded border"><strong>Kết quả cải tiến:</strong> Hình ảnh ẩn dụ "mỗi người giữ một bản sao sổ quỹ" giúp thấu hiểu bản chất "phi tập trung" và "chống sửa đổi" lập tức.</p>
+                                </div>
+                            </div>
+
+                            <!-- Task 3 -->
+                            <div class="border border-gray-200 rounded-xl p-5 bg-gray-50/50 space-y-3">
+                                <h4 class="font-bold text-uet-900 text-sm flex items-center"><i class="fa-solid fa-chart-line text-emerald-600 mr-2"></i>Tác vụ 3: Đề thi ôn tập Lạm phát</h4>
+                                <div class="text-[11px] sm:text-xs space-y-2">
+                                    <p class="text-red-600 font-bold">Prompt cơ bản:</p>
+                                    <p class="italic text-gray-500 bg-white p-1.5 rounded border">"Cho vài câu hỏi để ôn thi về bài Lạm phát."</p>
+                                    <p class="text-gray-700"><strong>Kết quả:</strong> Đưa ra vài câu hỏi tự luận nông cạn kiểu "Lạm phát là gì?", không giúp ích ôn thi trắc nghiệm.</p>
+                                    <hr class="border-gray-200">
+                                    <p class="text-uet-700 font-bold">Prompt nâng cao (Chain-of-thought):</p>
+                                    <p class="italic text-gray-600 bg-white p-1.5 rounded border font-semibold">"Đóng vai người ra đề thi Kinh tế vĩ mô. Tạo 3 câu trắc nghiệm Lạm phát mức vận dụng cao. Đi theo 3 bước: Bước 1: Câu hỏi tình huống thực tế. Bước 2: 4 phương án. Bước 3: Chỉ rõ đáp án đúng và giải thích..."</p>
+                                    <p class="text-gray-800 font-semibold bg-emerald-50 p-2 rounded border"><strong>Kết quả cải tiến:</strong> Đưa ra các tình huống "sốc cung dầu mỏ", "tăng trưởng cung tiền", giải thích cặn kẽ tại sao các đáp án nhiễu sai.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-uet-50 p-5 rounded-xl border border-uet-100 space-y-3 text-xs sm:text-sm">
+                            <h4 class="font-bold text-uet-950 uppercase tracking-wide">💡 Đúc kết công thức Prompt Vàng của Lương Quốc Thắng</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
+                                <div class="bg-white p-3 rounded-lg border shadow-sm"><strong>1. Cung cấp bối cảnh (Context):</strong> Khai báo bạn là ai (sinh viên K70A-DS2) để AI định lượng chuẩn mực kiến thức phản hồi.</div>
+                                <div class="bg-white p-3 rounded-lg border shadow-sm"><strong>2. Công thức cấu trúc:</strong> Đóng vai (Role) + Nhiệm vụ (Task) + Định dạng mong muốn (Format) + Ràng buộc cụ thể (Constraint).</div>
+                                <div class="bg-white p-3 rounded-lg border shadow-sm"><strong>3. Few-shot (Sử dụng ví dụ):</strong> Đưa ra ít nhất một mẫu đầu ra mong muốn để "neo tư duy" cho mô hình ngôn ngữ.</div>
+                                <div class="bg-white p-3 rounded-lg border shadow-sm"><strong>4. Quá trình lặp (Iteration):</strong> Giao tiếp liên tục, hiệu chỉnh và giới hạn phản hồi của AI qua từng lượt chat.</div>
+                            </div>
+                        </div>
+
+                        <!-- Image Showcase matching image_6668f2.png -->
+                        <div class="bg-gray-50 border border-dashed border-gray-300 rounded-xl p-6 text-center">
+                            <i class="fa-solid fa-circle-question text-4xl text-gray-400 mb-3"></i>
+                            <p class="text-xs sm:text-sm font-bold text-gray-700">Hình ảnh minh chứng thực nghiệm ChatGPT (Screenshot)</p>
+                            <p class="text-[11px] text-gray-500 mt-1">Sử dụng tệp ảnh chụp đoạn chat ChatGPT của bạn Thắng: <span class="font-mono text-xs text-uet-700">image_6668f2.png</span>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="week4" class="tab-content bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden custom-shadow">
+                    <div class="bg-gray-50 px-6 py-4 border-b border-gray-200 flex flex-wrap justify-between items-center gap-4">
+                        <div>
+                            <span class="text-[10px] font-bold text-uet-700 uppercase bg-uet-100 px-2 py-1 rounded">BÀI THÀNH PHẦN 4 (TUẦN 4)</span>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-gray-900 mt-1">Sử dụng công cụ hợp tác trực tuyến trong dự án nhóm</h3>
+                        </div>
+                        <span class="text-xs font-mono bg-gray-200 px-2 py-1 rounded text-gray-600">Bài tập tuần 4</span>
+                    </div>
+                    <div class="p-6 sm:p-8 space-y-8">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="bg-gray-50 p-5 rounded-xl border border-gray-150">
+                                <h4 class="font-bold text-gray-900 mb-3 text-sm sm:text-base flex items-center"><i class="fa-solid fa-briefcase text-uet-700 mr-2"></i>1. Tóm tắt dự án thực tế của nhóm Thắng</h4>
+                                <ul class="space-y-2 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                                    <li><strong>Tên dự án nhóm:</strong> "Dự án: Khảo sát và trực quan hóa hàm hai biến"</li>
+                                    <li><strong>Mục tiêu:</strong> Khảo sát giới hạn, cực trị của hàm hai biến, vẽ đồ thị không gian 3D trực quan và tìm giá trị lớn nhất/nhỏ nhất.</li>
+                                    <li><strong>Thành viên nhóm:</strong> Nguyễn Văn Trọng, Đồng Xuân Vũ, Đỗ Văn Thái, Lương Quốc Thắng.</li>
+                                    <li><strong>Vai trò của Thắng:</strong> Trực tiếp soạn thảo phần lý thuyết nền tảng, giải thích ví dụ minh họa và thiết lập sơ đồ thư mục Drive lưu trữ tài liệu.</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-gray-50 p-5 rounded-xl border border-gray-150">
+                                <h4 class="font-bold text-gray-900 mb-3 text-sm sm:text-base flex items-center"><i class="fa-solid fa-network-wired text-uet-700 mr-2"></i>2. Công cụ đồng hành số</h4>
+                                <ul class="space-y-2 text-xs sm:text-sm text-gray-600">
+                                    <li><strong>Google Docs:</strong> Đồng biên soạn lý thuyết toán, cực trị, giải thích mô hình đạo hàm riêng thời gian thực. Sử dụng Comment và Suggesting để giảm thiểu xung đột dữ liệu.</li>
+                                    <li><strong>Google Drive:</strong> Cấu trúc thư mục logic để lưu trữ đồ thị, mã nguồn vẽ hình 3D, và các báo cáo học thuật theo cấu trúc: <code>/Ly_thuyet</code>, <code>/Bai_tap</code>, <code>/Hinh_anh</code>.</li>
+                                    <li><strong>Discord:</strong> Tổ chức các cuộc gọi thoại (Voice Calls), chia sẻ màn hình trực quan để giải quyết nhanh các phần công việc phức tạp như lập trình đồ thị.</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-gray-50 p-5 rounded-xl border border-gray-150">
+                                <h4 class="font-bold text-gray-900 mb-3 text-sm sm:text-base flex items-center"><i class="fa-solid fa-triangle-exclamation text-uet-700 mr-2"></i>3. Thách thức nhóm đã vượt qua</h4>
+                                <ul class="space-y-1.5 text-xs text-gray-600 leading-relaxed">
+                                    <li><strong>Lệch tiến độ:</strong> Một số thành viên phản hồi chậm. Giải pháp: Thắng chủ động chia nhỏ đầu việc và đặt deadline rõ ràng trên Discord.</li>
+                                    <li><strong>Mất mát phiên bản:</strong> Nhiều người sửa đè nội dung. Giải pháp: Sử dụng tính năng Version History và quy định chỉ bình luận góp ý thay vì xóa đè trực tiếp.</li>
+                                    <li><strong>Độ khó học thuật:</strong> Hàm hai biến khá trừu tượng. Giải pháp: Cùng thảo luận nhóm, tìm tài liệu PDF chính thống và vẽ đồ thị trực quan bằng phần mềm để thống nhất cách giải.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Diary timeline -->
+                        <div>
+                            <h4 class="font-bold text-gray-900 mb-4 text-sm sm:text-base flex items-center"><i class="fa-solid fa-calendar-days text-uet-700 mr-2"></i>4. Nhật ký hành trình cộng tác số của nhóm bạn Thắng</h4>
+                            <div class="relative border-l border-gray-200 ml-4 space-y-6">
+                                <div class="ml-6 relative">
+                                    <span class="absolute -left-10 top-0 bg-uet-100 text-uet-700 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold shadow-sm">1</span>
+                                    <h5 class="text-xs sm:text-sm font-bold text-gray-900">Khởi động & Phân vai (Discord)</h5>
+                                    <p class="text-xs text-gray-500 mt-1">Họp voice call trên kênh Discord, Thắng nhận nhiệm vụ viết phần nền tảng lý thuyết và giải thích cực trị, các bạn khác nhận phần tính toán đạo hàm và trực quan hóa 3D.</p>
+                                </div>
+                                <div class="ml-6 relative">
+                                    <span class="absolute -left-10 top-0 bg-uet-100 text-uet-700 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold shadow-sm">2</span>
+                                    <h5 class="text-xs sm:text-sm font-bold text-gray-900">Thiết lập lưu trữ an toàn (Google Drive)</h5>
+                                    <p class="text-xs text-gray-500 mt-1">Thắng tạo thư mục gốc dùng chung trên Google Drive và chia nhỏ thành các thư mục con <code>/Ly_thuyet</code>, <code>/Bai_tap</code> để các thành viên nộp ảnh đồ thị không bị rối.</p>
+                                </div>
+                                <div class="ml-6 relative">
+                                    <span class="absolute -left-10 top-0 bg-uet-100 text-uet-700 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold shadow-sm">3</span>
+                                    <h5 class="text-xs sm:text-sm font-bold text-gray-900">Đồng biên soạn & Sửa lỗi (Google Docs)</h5>
+                                    <p class="text-xs text-gray-500 mt-1">Thực hiện viết báo cáo lý thuyết toán trên Google Docs. Sử dụng Comment để trao đổi trực tiếp tại các công thức toán khó hiểu để tránh ghi đè làm hỏng định dạng.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Image Showcase matching image_666955.png -->
+                        <div class="bg-gray-50 border border-dashed border-gray-300 rounded-xl p-6 text-center">
+                            <i class="fa-solid fa-users-viewfinder text-4xl text-gray-400 mb-3"></i>
+                            <p class="text-xs sm:text-sm font-bold text-gray-700">Hình ảnh minh chứng cộng tác nhóm (Screenshot)</p>
+                            <p class="text-[11px] text-gray-500 mt-1">Sử dụng tệp ảnh chụp lịch sử chỉnh sửa hoặc kênh thảo luận nhóm của bạn Thắng: <span class="font-mono text-xs text-uet-700">image_666955.png</span>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="week5" class="tab-content bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden custom-shadow">
+                    <div class="bg-gray-50 px-6 py-4 border-b border-gray-200 flex flex-wrap justify-between items-center gap-4">
+                        <div>
+                            <span class="text-[10px] font-bold text-uet-700 uppercase bg-uet-100 px-2 py-1 rounded">BÀI THÀNH PHẦN 5 (TUẦN 5)</span>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-gray-900 mt-1">Sử dụng AI tạo sinh hỗ trợ sáng tạo nội dung số</h3>
+                        </div>
+                        <span class="text-xs font-mono bg-gray-200 px-2 py-1 rounded text-gray-600">Bài tập tuần 5</span>
+                    </div>
+                    <div class="p-6 sm:p-8 space-y-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="space-y-4">
+                                <h4 class="font-bold text-gray-900 text-base flex items-center"><i class="fa-solid fa-wand-magic-sparkles text-uet-700 mr-2"></i>1. Sáng tạo Infographic: "Lợi ích của việc đọc sách"</h4>
+                                <p class="text-gray-600 text-xs sm:text-sm leading-relaxed">
+                                    Thử nghiệm quy trình phối hợp sáng tạo giữa ChatGPT (phát triển nội dung chi tiết) và Canva AI (trực quan hóa đồ họa) để tạo lập một sản phẩm Infographic thu hút, kích thích văn hóa đọc trong môi trường số.
+                                </p>
+                                <div class="bg-gray-50 p-4 rounded-xl border border-gray-150 space-y-3 text-xs sm:text-sm text-gray-600">
+                                    <p><strong>🧠 Kích thích trí não & trí nhớ:</strong> Đọc sách thường xuyên giúp kích hoạt mạng lưới liên kết nơ-ron thần kinh phức tạp, làm giảm quá trình suy giảm nhận thức.</p>
+                                    <p><strong>💡 Mở rộng vốn từ & Kiến thức:</strong> Tích lũy tri thức đa ngành, nâng cao khả năng diễn đạt ngôn từ khoa học mạch lạc.</p>
+                                    <p><strong>🌱 Giảm stress & Cải thiện tập trung:</strong> Đọc sách tĩnh tâm 15 phút mỗi ngày làm giảm nhịp tim và lượng hoóc-môn stress Cortisol có hại.</p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-4">
+                                <h4 class="font-bold text-gray-900 text-base flex items-center"><i class="fa-solid fa-scale-balanced text-uet-700 mr-2"></i>2. Vai trò và giới hạn của AI tạo sinh</h4>
+                                <div class="grid grid-cols-2 gap-4 text-xs sm:text-sm">
+                                    <div class="p-3 bg-emerald-50 border border-emerald-100 rounded-lg">
+                                        <p class="font-bold text-emerald-800 mb-1">Mặt tích cực vượt trội:</p>
+                                        <p class="text-emerald-900 text-xs leading-relaxed">Tăng tốc độ phác thảo kịch bản, đề xuất cách phối màu thông minh, và tự động hóa căn chỉnh bố cục đồ họa.</p>
+                                    </div>
+                                    <div class="p-3 bg-red-50 border border-red-100 rounded-lg">
+                                        <p class="font-bold text-red-800 mb-1">Giới hạn của mô hình:</p>
+                                        <p class="text-red-900 text-xs leading-relaxed">Đôi khi cung cấp số liệu thống kê giả định không có nguồn gốc xác thực (lỗi ảo giác thông tin của AI).</p>
+                                    </div>
+                                </div>
+                                <div class="p-3 bg-uet-900 text-white rounded-lg text-xs font-semibold text-center shadow">
+                                    Công cụ ứng dụng: ChatGPT (Soạn nội dung) + Canva Text-to-Image (Tạo ảnh)
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Image Showcase matching image_66698f.png -->
+                        <div class="bg-gray-50 border border-dashed border-gray-300 rounded-xl p-6 text-center">
+                            <i class="fa-regular fa-image text-4xl text-gray-400 mb-3"></i>
+                            <p class="text-xs sm:text-sm font-bold text-gray-700">Hình ảnh minh chứng sản phẩm Infographic Đọc sách (Screenshot)</p>
+                            <p class="text-[11px] text-gray-500 mt-1">Sử dụng tệp ảnh chụp sản phẩm Infographic của bạn Thắng: <span class="font-mono text-xs text-uet-700">image_66698f.png</span>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="week6" class="tab-content bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden custom-shadow">
+                    <div class="bg-gray-50 px-6 py-4 border-b border-gray-200 flex flex-wrap justify-between items-center gap-4">
+                        <div>
+                            <span class="text-[10px] font-bold text-uet-700 uppercase bg-uet-100 px-2 py-1 rounded">BÀI THÀNH PHẦN 6 (TUẦN 6)</span>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-gray-900 mt-1">Sử dụng AI có trách nhiệm trong học tập và nghiên cứu</h3>
+                        </div>
+                        <span class="text-xs font-mono bg-gray-200 px-2 py-1 rounded text-gray-600">Bài tập tuần 6</span>
+                    </div>
+                    <div class="p-6 sm:p-8 space-y-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="space-y-4">
+                                <h4 class="font-bold text-gray-900 text-base flex items-center"><i class="fa-solid fa-code text-uet-700 mr-2"></i>1. Thực tiễn ứng dụng AI có kiểm soát của bạn Thắng</h4>
+                                <p class="text-gray-600 text-xs sm:text-sm leading-relaxed">
+                                    <strong>Bối cảnh dự án:</strong> Thiết kế mã nguồn game đồ họa <strong>Tic-tac-toe (phiên bản C++ sử dụng thư viện đồ họa SDL)</strong>. Thắng đã sử dụng ChatGPT làm trợ lý ảo để hỗ trợ tối ưu hóa cấu trúc luồng tuần tự (sequential flow) điều khiển vòng đời ván đấu: <code>init() -> startGame() -> playGame() -> endGame() -> close()</code>.
+                                </p>
+                                <div class="bg-gray-50 p-4 rounded-xl border border-gray-150 text-xs text-gray-600 space-y-2">
+                                    <p><strong>Sử dụng AI có trách nhiệm:</strong> Thay vì copy-paste toàn bộ code của AI làm mất khả năng tự lập trình, Thắng đã tự mình thiết kế kiến trúc đa hình (Polymorphism) thông qua hai Interface trừu tượng <code>I_Renderer</code> và <code>I_Interaction</code>.</p>
+                                    <p><strong>Tối ưu hóa lập trình từ gợi ý AI:</strong> Giải quyết triệt để lỗi chớp nháy màn hình (screen flickering) bằng cách tách biệt hàm <code>showPlayer()</code> (chỉ cập nhật trạng thái) và <code>displayBoard()</code> (render đồ họa một lần duy nhất).</p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-4">
+                                <h4 class="font-bold text-gray-900 text-base flex items-center"><i class="fa-solid fa-file-image text-uet-700 mr-2"></i>2. Quy trình xử lý asset đa phương tiện</h4>
+                                <div class="bg-uet-50 p-4 rounded-xl border border-uet-100 text-xs sm:text-sm text-uet-900 space-y-2">
+                                    <p><strong>Bước 1 (Xử lý Asset Raw):</strong> Các hình ảnh raw ban đầu thu thập từ internet có độ phân giải không đồng đều và chứa nhiều chi tiết nhiễu.</p>
+                                    <p><strong>Bước 2 (Thiết kế lại):</strong> Tiến hành cắt cúp (Crop), tinh chỉnh độ bão hòa màu sắc để tăng độ tương phản, và ép độ phân giải về tỷ lệ vuông chuẩn <strong>600x600 pixel</strong> để khớp hoàn hảo với ma trận tính toán hiển thị của engine.</p>
+                                    <p><strong>Bước 3 (Nạp tài nguyên):</strong> Sử dụng hàm <code>IMG_LoadTexture</code> trong file <code>src/sdl/renderer.cpp</code> để nạp trực tiếp texture vuông vào VRAM của GPU, giúp tối ưu hóa đáng kể tốc độ dựng hình.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Web-based Infographic for AI principles -->
+                        <div class="border border-uet-200 rounded-2xl overflow-hidden shadow-sm">
+                            <div class="bg-gradient-to-r from-uet-900 to-emerald-800 text-white p-6 text-center">
+                                <span class="text-xs uppercase tracking-widest font-bold bg-white/20 px-3 py-1 rounded-full">Sản phẩm Infographic Tương tác</span>
+                                <h4 class="text-lg sm:text-xl font-extrabold mt-2">BỘ NGUYÊN TẮC VÀNG SỬ DỤNG AI CÓ TRÁCH NHIỆM</h4>
+                                <p class="text-xs text-emerald-200/90 mt-1">Biên soạn bởi sinh viên Lương Quốc Thắng - Lớp K70A-DS2</p>
+                            </div>
+                            <div class="p-4 sm:p-6 bg-gradient-to-b from-white to-uet-50/20 grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <!-- Card 1 -->
+                                <div class="bg-white p-4 rounded-xl border border-gray-150 hover:shadow-md transition duration-200 flex flex-col justify-between">
+                                    <div>
+                                        <div class="w-8 h-8 rounded-full bg-uet-100 flex items-center justify-center text-uet-700 font-bold text-xs mb-3">1</div>
+                                        <h5 class="font-bold text-gray-900 text-xs sm:text-sm">Liêm chính học thuật</h5>
+                                        <p class="text-[11px] sm:text-xs text-gray-500 mt-2 leading-relaxed">Tuyệt đối không để AI viết hộ 100% code hay văn bản thô. Chỉ dùng AI để giải thích thuật toán, tìm lỗi biên dịch (debug) hoặc đề xuất tối ưu hóa cấu trúc.</p>
+                                    </div>
+                                    <div class="text-[10px] text-uet-700 font-bold uppercase mt-4">Nguyên tắc cốt lõi</div>
+                                </div>
+                                <!-- Card 2 -->
+                                <div class="bg-white p-4 rounded-xl border border-gray-150 hover:shadow-md transition duration-200 flex flex-col justify-between">
+                                    <div>
+                                        <div class="w-8 h-8 rounded-full bg-uet-100 flex items-center justify-center text-uet-700 font-bold text-xs mb-3">2</div>
+                                        <h5 class="font-bold text-gray-900 text-xs sm:text-sm">Độc lập tư duy</h5>
+                                        <p class="text-[11px] sm:text-xs text-gray-500 mt-2 leading-relaxed">Luôn tự mình thiết kế sơ đồ khối, vẽ giải thuật và lập trình khung sườn trò chơi (game skeleton) trước khi sử dụng AI để mở rộng các tính năng phụ.</p>
+                                    </div>
+                                    <div class="text-[10px] text-uet-700 font-bold uppercase mt-4">Sự tự chủ nhận thức</div>
+                                </div>
+                                <!-- Card 3 -->
+                                <div class="bg-white p-4 rounded-xl border border-gray-150 hover:shadow-md transition duration-200 flex flex-col justify-between">
+                                    <div>
+                                        <div class="w-8 h-8 rounded-full bg-uet-100 flex items-center justify-center text-uet-700 font-bold text-xs mb-3">3</div>
+                                        <h5 class="font-bold text-gray-900 text-xs sm:text-sm">Xác thực chéo</h5>
+                                        <p class="text-[11px] sm:text-xs text-gray-500 mt-2 leading-relaxed">Kiểm tra kỹ lưỡng các khuyến nghị về thư viện bên thứ ba của AI (như thư viện SDL2_image) để đảm bảo không bị lỗi tương thích phần cứng hay lỗi rò rỉ bộ nhớ (memory leaks).</p>
+                                    </div>
+                                    <div class="text-[10px] text-uet-700 font-bold uppercase mt-4">Đảm bảo khoa học</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Image Showcase matching image_66bba5.png -->
+                        <div class="bg-gray-50 border border-dashed border-gray-300 rounded-xl p-6 text-center">
+                            <i class="fa-solid fa-shield-halved text-4xl text-gray-400 mb-3"></i>
+                            <p class="text-xs sm:text-sm font-bold text-gray-700">Hình ảnh minh chứng Infographic Đạo đức AI thực tế (Screenshot)</p>
+                            <p class="text-[11px] text-gray-500 mt-1">Sử dụng tệp ảnh chụp đồ họa Infographic của bạn Thắng: <span class="font-mono text-xs text-uet-700">image_66bba5.png</span>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="week7" class="tab-content bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden custom-shadow">
+                    <div class="bg-gray-50 px-6 py-4 border-b border-gray-200 flex flex-wrap justify-between items-center gap-4">
+                        <div>
+                            <span class="text-[10px] font-bold text-uet-700 uppercase bg-uet-100 px-2 py-1 rounded">BÀI THÀNH PHẦN 7 (TUẦN 7)</span>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-gray-900 mt-1">Ứng dụng AI trong nghiên cứu khoa học</h3>
+                        </div>
+                        <span class="text-xs font-mono bg-gray-200 px-2 py-1 rounded text-gray-600">File tham chiếu: Tuan 7.pdf</span>
+                    </div>
+                    <div class="p-6 sm:p-8 space-y-6 sm:space-y-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                            <div class="space-y-4">
+                                <h4 class="font-bold text-gray-900 text-base flex items-center"><i class="fa-solid fa-atom text-uet-700 mr-2"></i>1. Chủ đề nghiên cứu chuyên sâu</h4>
+                                <p class="text-uet-950 font-bold text-xs sm:text-sm">
+                                    "Ứng dụng của vật liệu cấu trúc Nano Graphene trong việc tối ưu hóa hiệu suất sạc nhanh và dung lượng của Pin Lithium-ion thế hệ mới"
+                                </p>
+                                <p class="text-gray-600 text-xs sm:text-sm leading-relaxed">
+                                    <strong>Định nghĩa vấn đề:</strong> Anode bằng graphite truyền thống trong pin Lithium-ion đang chạm mốc giới hạn dung lượng lý thuyết nghiêm ngặt (372 mAh/g). Đồng thời, khả năng sạc nhanh bị giới hạn lớn bởi hiện tượng phân cực nồng độ và nguy cơ lắng đọng kim loại Lithium gây đoản mạch và cháy nổ.
+                                </p>
+                                <div class="bg-uet-50 border border-uet-100 p-4 rounded-xl text-xs text-uet-900">
+                                    <strong class="block mb-1"><i class="fa-solid fa-microscope mr-1"></i>Sự hỗ trợ của công cụ AI chuyên sâu (Elicit & Consensus):</strong>
+                                    <ul class="list-disc pl-5 space-y-1">
+                                        <li><strong>Elicit:</strong> Trích xuất nhanh tóm tắt (Abstract), phương pháp đo lường dung lượng riêng thực tế và so sánh các thông số kỹ thuật ban đầu của 6 bài báo khoa học hàng đầu.</li>
+                                        <li><strong>Consensus:</strong> Kiểm tra mức độ đồng thuận của cộng đồng khoa học toàn cầu về khả năng thương mại hóa thực tế của anode Graphene xốp 3D.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <h4 class="font-bold text-gray-900 text-base flex items-center"><i class="fa-solid fa-circle-nodes text-uet-700 mr-2"></i>2. Bài học sâu sắc rút ra từ nghiên cứu</h4>
+                                <ul class="space-y-3 text-xs sm:text-sm text-gray-600">
+                                    <li class="flex items-start space-x-2">
+                                        <i class="fa-solid fa-check text-emerald-600 mt-1"></i>
+                                        <span><strong>Giải quyết biến động thể tích:</strong> Màng Graphene siêu dẻo đóng vai trò là chiếc "lưới bảo vệ cơ học", hấp thụ hoàn toàn nội ứng suất cơ học sinh ra do sự giãn nở thể tích cực đại của anode Silicon/oxit kim loại trong quá trình nhận ion Lithium (Lithiation).</span>
+                                    </li>
+                                    <li class="flex items-start space-x-2">
+                                        <i class="fa-solid fa-check text-emerald-600 mt-1"></i>
+                                        <span><strong>Kinet học sạc siêu tốc:</strong> Cấu trúc Graphene xốp 3D pha tạp dị tố (Nitơ) giúp hạ thấp rào cản năng lượng hoạt hóa của quá trình chuyển khối ion tại bề mặt tiếp giáp điện cực/điện dịch, cho phép dòng sạc mật độ cao đi qua an toàn.</span>
+                                    </li>
+                                    <li class="flex items-start space-x-2">
+                                        <i class="fa-solid fa-check text-emerald-600 mt-1"></i>
+                                        <span><strong>Kỹ năng lọc tin AI:</strong> Việc phối hợp Elicit và Consensus giúp giảm thiểu 90% thời gian khảo sát thủ công, nhanh chóng định vị các tạp chí uy tín thuộc danh mục Scopus Q1/Q2 (như Advanced Materials, Journal of Power Sources).</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Academic publications table of Week 7 -->
+                        <div>
+                            <h4 class="font-bold text-gray-900 mb-4 text-sm sm:text-base flex items-center"><i class="fa-solid fa-book-open text-uet-700 mr-2"></i>3. Đối sánh 6 nghiên cứu khoa học cốt lõi trích xuất bằng AI</h4>
+                            <div class="overflow-x-auto border border-gray-200 rounded-xl">
+                                <table class="min-w-full divide-y divide-gray-200 text-left text-xs sm:text-sm">
+                                    <thead class="bg-gray-50 text-gray-700 uppercase font-bold text-xs">
+                                        <tr>
+                                            <th class="px-4 py-3 border-b">STT</th>
+                                            <th class="px-4 py-3 border-b">Tên công trình / Tác giả</th>
+                                            <th class="px-4 py-3 border-b">Tạp chí / Chỉ số phân loại</th>
+                                            <th class="px-4 py-3 border-b">Dẫn xuất Graphene sử dụng</th>
+                                            <th class="px-4 py-3 border-b">Thông số hiệu suất chính thu nhận</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-200 text-gray-600">
+                                        <tr>
+                                            <td class="px-4 py-3 font-semibold text-gray-900">1</td>
+                                            <td class="px-4 py-3">"Silicon/Graphene nanocomposite anode for high-capacity..." (Zhang et al.)</td>
+                                            <td class="px-4 py-3 text-uet-700 font-medium">Nano Letters (Q1)</td>
+                                            <td class="px-4 py-3">Graphene Oxit giảm (rGO) bọc hạt nano Si</td>
+                                            <td class="px-4 py-3">Dung lượng riêng đạt 1200 mAh/g sau 500 chu kỳ sạc-xả liên tục.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 font-semibold text-gray-900">2</td>
+                                            <td class="px-4 py-3">"3D porous graphene network for rapid lithium transport" (Wang & Liu)</td>
+                                            <td class="px-4 py-3 text-uet-700 font-medium">Journal of Power Sources (Q1)</td>
+                                            <td class="px-4 py-3">Mạng lưới Graphene xốp 3D</td>
+                                            <td class="px-4 py-3">Sạc đầy 80% dung lượng trong vòng 10 phút, duy trì độ ổn định nhiệt động học cao.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 font-semibold text-gray-900">3</td>
+                                            <td class="px-4 py-3">"Nitrogen-doped graphene as high-rate anode material..." (Li et al.)</td>
+                                            <td class="px-4 py-3 text-uet-700 font-medium">Advanced Materials (Q1)</td>
+                                            <td class="px-4 py-3">Graphene pha tạp dị tố Nitơ (N-Graphene)</td>
+                                            <td class="px-4 py-3">Độ linh động điện tử tăng gấp 3 lần so với màng carbon không pha tạp.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 font-semibold text-gray-900">4</td>
+                                            <td class="px-4 py-3">"Graphene-wrapped Fe3O4 nanocomposite for stable battery anodes" (Kim & Park)</td>
+                                            <td class="px-4 py-3 text-uet-700 font-medium">Electrochimica Acta (Q2)</td>
+                                            <td class="px-4 py-3">Màng Graphene bao bọc oxit kim loại Fe3O4</td>
+                                            <td class="px-4 py-3">Khắc phục 95% hiện tượng giãn nở cơ học, tăng tuổi thọ pin thêm 150%.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 font-semibold text-gray-900">5</td>
+                                            <td class="px-4 py-3">"Mechanistic study of lithium plating on graphene surfaces" (Smith et al.)</td>
+                                            <td class="px-4 py-3 text-uet-700 font-medium">ACS Applied Energy Materials (Q1)</td>
+                                            <td class="px-4 py-3">Graphene đa lớp chất lượng cao</td>
+                                            <td class="px-4 py-3">Ức chế thành công sự phát triển của nhánh gai kim loại (dendrites) gây đoản mạch.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 font-semibold text-gray-900">6</td>
+                                            <td class="px-4 py-3">"Review on commercialization of graphene anodes" (UNESCO/Consensus report)</td>
+                                            <td class="px-4 py-3 text-uet-700 font-medium">Consensus Consolidated Report</td>
+                                            <td class="px-4 py-3">Các màng rGO chi phí thấp quy mô công nghiệp</td>
+                                            <td class="px-4 py-3">Chỉ ra rào cản chi phí sản xuất màng rGO là thách thức lớn nhất để thương mại hóa quy mô lớn.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 border border-dashed border-gray-300 rounded-xl p-6 text-center">
+                            <i class="fa-solid fa-microscope text-4xl text-gray-400 mb-3"></i>
+                            <p class="text-xs sm:text-sm font-bold text-gray-700">Hình ảnh minh chứng báo cáo nghiên cứu khoa học sạc nhanh (Screenshot)</p>
+                            <p class="text-[11px] text-gray-500 mt-1">Hãy tải ảnh chụp màn hình giao diện Elicit/Consensus phân tích pin Graphene của bạn Thắng lên đây.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="conclusion" class="scroll-mt-24">
+            <div class="border-l-4 border-uet-700 pl-4 mb-8">
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">Trang 3: Tổng kết & Đánh giá bản thân</h2>
+                <p class="text-gray-500 text-xs sm:text-sm mt-1 font-medium">Hành trình chiêm nghiệm và tổng kết học phần VNU1001 của Lương Quốc Thắng</p>
+            </div>
+
+            <div class="bg-white p-6 sm:p-8 md:p-10 rounded-2xl shadow-sm border border-gray-200 space-y-8 sm:space-y-10 custom-shadow">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
+                    <div class="space-y-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-gray-900 flex items-center space-x-2">
+                            <i class="fa-solid fa-graduation-cap text-uet-700 text-xl sm:text-2xl"></i>
+                            <span>Trải nghiệm & Sự trưởng thành số</span>
+                        </h3>
+                        <p class="text-gray-600 text-xs sm:text-sm leading-relaxed">
+                            Quá trình học tập và tự tay xây dựng trang Portfolio kỹ thuật số này thực sự là một bước nhảy vọt về nhận thức của bản thân. Môn học <strong>Nhập môn Công nghệ số và Ứng dụng AI</strong> tại ngôi trường công nghệ hàng đầu VNU-UET không chỉ cung cấp những kiến thức lý thuyết cơ bản, mà quan trọng hơn hết là rèn luyện cho sinh viên một tư duy vận hành công cụ số văn minh, liêm chính, có trách nhiệm giải trình cao.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-gray-900 flex items-center space-x-2">
+                            <i class="fa-solid fa-lightbulb text-uet-700 text-xl sm:text-2xl"></i>
+                            <span>Kiến thức & Kỹ năng cốt lõi đã làm chủ</span>
+                        </h3>
+                        <ul class="space-y-2 text-xs sm:text-sm text-gray-600">
+                            <li class="flex items-center space-x-3">
+                                <i class="fa-solid fa-circle-check text-uet-500"></i>
+                                <span>Tối ưu hóa phân vùng, quản trị thư mục logic và đặt tên tệp tiêu chuẩn không lỗi hệ thống (Windows Hotkeys).</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i class="fa-solid fa-circle-check text-uet-500"></i>
+                                <span>Phân tích tài liệu khoa học chuẩn Harvard/APA, rèn luyện tư duy phản biện kinh tế và lọc tin giả.</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i class="fa-solid fa-circle-check text-uet-500"></i>
+                                <span>Thành thạo kỹ thuật Prompt nâng cao (Chain-of-thought, Roleplay), đồng hành liêm chính và hiệu quả cùng AI.</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i class="fa-solid fa-circle-check text-uet-500"></i>
+                                <span>Ứng dụng hiệu quả các công cụ nghiên cứu khoa học chuyên sâu (Elicit, Consensus) để giải quyết bài toán sạc nhanh graphene.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-100 pt-6 sm:pt-8">
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-3 flex items-center space-x-2">
+                        <i class="fa-solid fa-heart text-red-500 text-xl sm:text-2xl"></i>
+                        <span>Lời cảm ơn sâu sắc</span>
+                    </h3>
+                    <p class="text-gray-600 text-xs sm:text-sm leading-relaxed">
+                        Em xin gửi lời cảm ơn chân thành và sâu sắc nhất đến các Thầy/Cô giảng dạy bộ môn <strong>Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo (VNU1001)</strong> tại VNU-UET đã tận tình hướng dẫn, thiết kế các bài thực hành trực quan và trang bị cho chúng em nền tảng số vững chắc ngay từ những kỳ học đầu tiên của giảng đường đại học. Đây chính là bệ phóng quan trọng nhất để em tiếp tục nỗ lực dấn thân sâu hơn trên hành trình chinh phục tri thức Khoa học dữ liệu tương lai!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-10 border-t border-gray-800 text-center text-xs sm:text-sm mt-auto">
+        <div class="max-w-7xl mx-auto px-4 space-y-3">
+            <p class="text-white font-bold text-base sm:text-lg">Lương Quốc Thắng - MSSV: 25024169</p>
+            <p class="font-medium text-xs sm:text-sm">Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội (VNU-UET)</p>
+            <p class="text-[10px] text-gray-600">&copy; 2026. Thiết kế và nội dung được bảo lưu bản quyền học thuật.</p>
+        </div>
+    </footer>
+
+    <script>
+        function switchTab(tabId) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Deactivate all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-uet-700', 'text-white', 'shadow-sm');
+                btn.classList.add('bg-gray-100', 'text-gray-600', 'hover:bg-gray-200');
+            });
+
+            // Show current tab content
+            const activeContent = document.getElementById(tabId);
+            if(activeContent) {
+                activeContent.classList.add('active');
+            }
+
+            // Activate current button
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if(activeBtn) {
+                activeBtn.classList.remove('bg-gray-100', 'text-gray-600', 'hover:bg-gray-200');
+                activeBtn.classList.add('bg-uet-700', 'text-white', 'shadow-sm');
+            }
+        }
+    </script>
+
+</body>
+</html>
